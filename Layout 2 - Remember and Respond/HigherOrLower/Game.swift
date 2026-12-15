@@ -29,5 +29,7 @@ struct Game {
     var hasNextCard: Bool {
         return position + 1 < cards.count
     }
-    
+    var currentCard: Int {
+        return cards[position]
+    }
 }
