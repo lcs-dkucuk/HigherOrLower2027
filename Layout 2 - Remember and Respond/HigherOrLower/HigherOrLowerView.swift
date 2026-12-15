@@ -29,14 +29,14 @@ struct HigherOrLowerView: View {
                 Text("Higher or Lower")
                     .font(.title2)
                 Spacer()
-                Text("Score: 0")
+                Text("Score: \(game.score)")
                     .font(.title2)
             }
 
             Spacer()
 
             // The card showing now.
-            Text("7")
+            Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
                 .foregroundStyle(Color.black)
                 .frame(width: 120, height: 180)
@@ -44,7 +44,7 @@ struct HigherOrLowerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
-            Text("Will the next card be higher or lower?")
+            Text(game.message)
 
             Spacer()
 
@@ -52,6 +52,7 @@ struct HigherOrLowerView: View {
             HStack {
                 Button("Higher") {
                     // Nothing happens yet.
+                    game.score += 1
                 }
                 .buttonStyle(.borderedProminent)
 
