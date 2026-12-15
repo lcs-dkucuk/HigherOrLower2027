@@ -8,6 +8,16 @@
 import SwiftUI
 
 struct HigherOrLowerView: View {
+    
+    // MARK: - Stored properties
+     
+    // The game this screen shows. The screen remembers it.
+    @State var game: Game = Game(
+        cards: [7, 3, 10, 1, 8, 12, 5, 9, 2, 11],
+        position: 0,
+        score: 0,
+        message: "Will the next card be higher or lower?"
+    )
 
     // MARK: - Computed properties
 
