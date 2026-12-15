@@ -20,7 +20,7 @@ struct HigherOrLowerView: View {
     )
 
     // MARK: - Computed properties
-
+    
     var body: some View {
         VStack(spacing: 20) {
 
@@ -54,11 +54,13 @@ struct HigherOrLowerView: View {
                     guessHigher()
                 }
                 .buttonStyle(.borderedProminent)
-
+                .disabled(!game.hasNextCard)
+                 
                 Button("Lower") {
                     guessLower()
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(!game.hasNextCard)
             }
 
         }
